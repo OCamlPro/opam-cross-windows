@@ -1,0 +1,38 @@
+opam-version: "2.0"
+maintainer: "OCamlPro <contact@ocamlpro.com>"
+authors: ["Torbjörn Granlund and contributors"]
+homepage: "https://gmplib.org/"
+bug-reports: "https://gmplib.org/manual/Reporting-Bugs"
+dev-repo: "hg+https://gmplib.org/repo/gmp/"
+license: ["LGPL-3.0-or-later" "GPL-2.0-or-later"]
+synopsis: "GNU Multiple Precision Arithmetic Library, cross-compiled for Windows"
+description: """
+Builds GMP from source with the mingw-w64 cross compiler of
+conf-gcc-windows and installs a static libgmp.a, gmp.h and gmp.pc in the
+Windows sysroot (%{prefix}%/windows-sysroot), so that zarith-windows and
+C programs linked for Windows do not need GMP from MXE."""
+depends: [
+  "ocaml-windows"
+  "conf-gcc-windows"
+  "conf-m4" {build}
+]
+build: [
+  ["./configure"
+     "--host=%{conf-gcc-windows:host}%"
+     "CC=%{conf-gcc-windows:prefix}%gcc"
+     "AR=%{conf-gcc-windows:prefix}%ar"
+     "NM=%{conf-gcc-windows:prefix}%nm"
+     "RANLIB=%{conf-gcc-windows:prefix}%ranlib"
+     "--prefix=%{prefix}%/windows-sysroot"
+     "--enable-static" "--disable-shared" "--enable-fat"]
+  [make "-j%{jobs}%"]
+]
+install: [make "install"]
+url {
+  src: "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz"
+  checksum: [
+    "sha256=a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+    "sha512=e85a0dab5195889948a3462189f0e0598d331d3457612e2d3350799dba2e244316d256f8161df5219538eb003e4b5343f989aaa00f96321559063ed8c8f29fd2"
+  ]
+  mirrors: "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+}

@@ -12,7 +12,11 @@ license: "LGPL-2.0-only WITH OCaml-LGPL-linking-exception"
 x-maintenance-intent: ["(latest)"]
 patches: ["patches/use-ocamlfind-to-build.diff"]
 build: [
-  ["env" "OCAMLFIND_TOOLCHAIN=windows" "./configure" "-prefixnonocaml" conf-gcc-windows:prefix]
+  ["env" "OCAMLFIND_TOOLCHAIN=windows"
+     "CPPFLAGS=-I%{prefix}%/windows-sysroot/include"
+     "LDFLAGS=-L%{prefix}%/windows-sysroot/lib"
+     "PKG_CONFIG_LIBDIR=%{prefix}%/windows-sysroot/lib/pkgconfig"
+     "./configure" "-prefixnonocaml" conf-gcc-windows:prefix]
   ["env" "OCAMLFIND_TOOLCHAIN=windows" make]
 ]
 install: [
@@ -21,6 +25,7 @@ install: [
 depends: [
   "ocaml-windows"
   "ocamlfind"
+  "gmp-windows"
 ]
 depexts: [
   ["gmp"] {os-distribution = "mxe"}
