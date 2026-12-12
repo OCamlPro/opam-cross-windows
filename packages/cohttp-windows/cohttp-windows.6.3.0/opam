@@ -1,0 +1,61 @@
+opam-version: "2.0"
+maintainer: "Anil Madhavapeddy <anil@recoil.org>"
+authors: [
+  "Anil Madhavapeddy"
+  "Stefano Zacchiroli"
+  "David Sheets"
+  "Thomas Gazagnaire"
+  "David Scott"
+  "Rudi Grinberg"
+  "Andy Ray"
+  "Anurag Soni"
+]
+license: "ISC"
+homepage: "https://github.com/mirage/ocaml-cohttp"
+doc: "https://mirage.github.io/ocaml-cohttp/"
+bug-reports: "https://github.com/mirage/ocaml-cohttp/issues"
+dev-repo: "git+https://github.com/mirage/ocaml-cohttp.git"
+synopsis: "An OCaml library for HTTP clients and servers"
+description: """\
+Cohttp is an OCaml library for creating HTTP daemons. It has a portable
+HTTP parser, and implementations using various asynchronous programming
+libraries.
+
+See the cohttp-async, cohttp-lwt, cohttp-lwt-unix, cohttp-lwt-jsoo and
+cohttp-mirage libraries for concrete implementations for particular
+targets.
+
+You can implement other targets using the parser very easily. Look at the `IO`
+signature in `lib/s.mli` and implement that in the desired backend.
+
+You can activate some runtime debugging by setting `COHTTP_DEBUG` to any
+value, and all requests and responses will be written to stderr.  Further
+debugging of the connection layer can be obtained by setting `CONDUIT_DEBUG`
+to any value."""
+x-maintenance-intent: ["(latest)"]
+depends: [
+  "dune" {>= "3.8"}
+  "http-windows" {= version}
+  "ocaml-windows" {>= "4.08"}
+  "re-windows" {>= "1.9.0"}
+  "uri-windows" {>= "2.0.0"}
+  "uri-sexp-windows"
+  "logs-windows"
+  "sexplib0-windows"
+  "ppx_sexp_conv-windows" {>= "v0.13.0"}
+  "stringext-windows"
+  "base64-windows" {>= "3.1.0"}
+  "ipaddr-windows" {>= "5.6.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" "cohttp" "-x" "windows" "-j" jobs]
+]
+url {
+  src:
+    "https://github.com/mirage/ocaml-cohttp/releases/download/v6.3.0/cohttp-6.3.0.tbz"
+  checksum: [
+    "sha256=31130f68a9f0a5cd8d71b55f042456e6d35bf8b7ab6a71ab6d7bd7dbdb607b24"
+    "sha512=1b14571b8aef12ae51f94eb7e94a8fc6e26b64dffedd86f8f9c237479b980395a2424ca7a9ce3dc285608bce770170688e86b4ba6da82370ca5fe7a9649cd19f"
+  ]
+}
