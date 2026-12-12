@@ -1,0 +1,62 @@
+opam-version: "2.0"
+maintainer: "contact@catala-lang.org"
+authors: [
+  "Vincent Botbol"
+  "Nicolas Chataing"
+  "Alain Delaët-Tixeuil"
+  "Louis Gesbert"
+  "Aymeric Fromherz"
+  "Denis Merigoux"
+  "Raphaël Monat"
+  "Romain Primet"
+  "Emile Rolley"
+]
+license: "Apache-2.0"
+homepage: "https://github.com/CatalaLang/catala"
+bug-reports: "https://github.com/CatalaLang/catala/issues"
+dev-repo: "git+https://github.com/CatalaLang/catala"
+synopsis: "Compiler and library for the literate programming language for tax code specification"
+description: "Catala is a domain-specific language for deriving faithful-by-construction algorithms from legislative texts. See https://catala-lang.org for more information"
+tags: "catala"
+x-maintenance-intent: ["(latest)"]
+depends: [
+  "ocaml-windows" {>= "4.14.0"}
+  "ocamlfind" {!= "1.9.5"}
+  "dune" {>= "3.13"}
+  "cppo" {>= "1"}
+  "menhir" {>= "20200211"}
+  "menhirLib-windows" {>= "20200211"}
+  "ocolor-windows" {>= "1.3.0"}
+  "bindlib-windows" {>= "6.0"}
+  "cmdliner-windows" {>= "2.0.0"}
+  "ocamlgraph-windows" {>= "1.8.8"}
+  "re-windows" {>= "1.11"}
+  "sedlex-windows" {>= "3.2"}
+  "catala" {build & = version} # the host catala and its libraries
+    # (sedlex.ppx, yojson...) are needed to build clerk and the stdlib
+  "uucp-windows" {>= "10"}
+  "ubase-windows" {>= "0.05"}
+  "zarith-windows" {>= "1.12"}
+  "yojson-windows" {>= "2.1.0"}
+  "crunch" {>= "3.0.0"}
+  "hex-windows" {>= "1.5.0"}
+  "alcotest-windows" {>= "1.5.0"}
+  "ninja_utils-windows" {>= "2.0.0" & < "2.1"}
+  "otoml-windows" {>= "1.0" & < "2.0.0"}
+  "json-data-encoding-windows" {>= "1.0.1"}
+]
+build: [
+  ["dune" "build" "-p" "catala" "-x" "windows" "-j" jobs "@install"]
+]
+build-env: CATALA_VERSION = "%{version}%"
+url {
+  src: "https://github.com/CatalaLang/catala/archive/refs/tags/1.3.2.tar.gz"
+  checksum: [
+    "md5=4f8ba5a733ebdb5c115241162f618d6e"
+    "sha512=a091173c7f0a7ef3842849a72250e4fb2da65776f8b7423f5d2473234aa1e842eee63c424640622e89fd1059a6a442831d339bdb8406fb1b362efc0073058637"
+  ]
+}
+patches: ["no-cmdliner-support.patch"]
+extra-files: [
+  ["no-cmdliner-support.patch" "sha256=7e59d02926cab1df5a03f9585f18a0fc9ad73f20a960c3f473d0527032d064c2"]
+]
