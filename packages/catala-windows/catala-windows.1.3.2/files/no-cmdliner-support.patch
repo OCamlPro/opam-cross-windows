@@ -1,0 +1,36 @@
+diff -ru a/build_system/dune b/build_system/dune
+--- a/build_system/dune
++++ b/build_system/dune
+@@ -42,30 +42,6 @@
+  (name clerk)
+  (deps %{bin:clerk} %{bin:catala}))
+ 
+-(rule
+- (targets
+-  (dir cmdliner-support))
+- (deps clerk.exe ../compiler/catala.exe)
+- (action
+-  (ignore-stdout
+-   (progn
+-    (run
+-     cmdliner
+-     install
+-     tool-support
+-     ../compiler/catala.exe:catala
+-     cmdliner-support)
+-    (run cmdliner install tool-support ./clerk.exe:clerk cmdliner-support)))))
++;; opam-cross-windows: no man pages nor shell completions in a cross build:
++;; they are made by running catala.exe and clerk.exe, Windows programs.
+ 
+-;; Installing the whole share dir at once would break because the package
+-;; catala-js independently uses (section share)
+-;; We also need to install this for both catala and clerk at once or dune
+-;; crashes horribly
+-
+-(install
+- (section share_root)
+- (package catala)
+- (dirs
+-  cmdliner-support/share/man
+-  cmdliner-support/share/zsh
+-  cmdliner-support/share/bash-completion))
